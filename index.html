@@ -49,12 +49,10 @@
             line-height: 1.6;
         }
 
-        /* --- AI Mode Switcher (Simulado) --- */
         body.analytic-mode {
             font-family: 'Merriweather', serif;
         }
 
-        /* --- Flashlight Effect --- */
         #flashlight {
             position: fixed;
             top: 0;
@@ -72,7 +70,7 @@
         }
 
         header {
-            padding: 40px 5%;
+            padding: 30px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -84,67 +82,96 @@
         }
 
         .logo {
-            height: 50px;
+            height: 45px;
             transition: transform 0.3s var(--spring-bounce);
         }
 
-        .logo:hover { transform: scale(1.05); }
-
         .kinetic-title {
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(2.5rem, 6vw, 4rem);
             font-weight: 800;
             background: var(--kinetic-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
-            margin-bottom: 20px;
-            animation: trackingProgress 10s infinite alternate var(--ease-fluid);
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            animation: trackingProgress 12s infinite alternate var(--ease-fluid);
         }
 
         @keyframes trackingProgress {
-            from { letter-spacing: -2px; }
-            to { letter-spacing: 2px; }
+            from { letter-spacing: -3px; }
+            to { letter-spacing: 1px; }
         }
 
         main {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 60px 20px;
+            padding: 80px 20px;
         }
 
-        .grid {
+        /* --- Narrativa Sections --- */
+        .narrative-block {
+            margin-bottom: 100px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s forwards var(--ease-fluid);
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .narrative-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8rem;
+            color: var(--live-accent);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .narrative-content {
+            background: var(--live-glass);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--border-subtle);
+            backdrop-filter: var(--glass-blur);
+            position: relative;
+        }
+
+        .narrative-content p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .quote {
+            border-left: 3px solid var(--live-accent);
+            padding-left: 25px;
+            margin: 30px 0;
+            font-style: italic;
+            color: var(--live-accent);
+            font-size: 1.1rem;
+        }
+
+        .grid-summary {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
             margin-top: 40px;
         }
 
-        /* --- Card Halo --- */
-        .card {
-            background: var(--live-glass);
-            backdrop-filter: var(--glass-blur);
+        .info-card {
+            background: rgba(255,255,255,0.03);
             border: 1px solid var(--border-subtle);
-            border-radius: 20px;
-            padding: 40px;
-            transition: all 0.5s var(--spring-bounce);
-            position: relative;
-            overflow: hidden;
+            padding: 25px;
+            border-radius: 16px;
+            transition: all 0.4s var(--spring-bounce);
         }
 
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: var(--border-active);
+        .info-card:hover {
             background: var(--live-glass-hover);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-        }
-
-        .card h3 {
-            color: var(--live-accent);
-            margin-bottom: 15px;
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            border-color: var(--live-accent);
         }
 
         .badge {
@@ -152,101 +179,32 @@
             color: var(--live-accent);
             padding: 4px 12px;
             border-radius: 100px;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: 600;
             text-transform: uppercase;
-        }
-
-        .price-tag {
-            font-size: 2rem;
-            font-weight: 800;
-            margin: 20px 0;
-            display: block;
-        }
-
-        .price-sub {
-            font-size: 0.9rem;
-            opacity: 0.7;
-            display: block;
-            margin-top: -10px;
-        }
-
-        /* --- Ghost Neon Button --- */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: transparent;
-            border: 1px solid var(--live-accent);
-            color: var(--live-accent);
-            padding: 15px 30px;
-            border-radius: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s var(--spring-bounce);
-            text-decoration: none;
-            margin-top: 20px;
-        }
-
-        .btn:active { transform: scale(0.92); }
-        .btn:hover {
-            background: var(--live-accent);
-            color: var(--live-deep);
-            box-shadow: 0 0 20px var(--live-accent-dim);
-        }
-
-        /* --- Mobile Optimization --- */
-        @media (max-width: 768px) {
-            .grid { grid-template-columns: 1fr; }
-            .kinetic-title { font-size: 2.5rem; }
-            header { padding: 20px; }
-            main { padding: 30px 15px; }
-        }
-
-        .footer-elite {
-            text-align: center;
-            padding: 60px 20px;
-            border-top: 1px solid var(--border-subtle);
-            margin-top: 100px;
-            font-size: 0.9rem;
-            opacity: 0.6;
-        }
-
-        .footer-elite a {
-            color: inherit;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-elite a:hover { color: var(--live-accent); }
-
-        .tag-list {
-            list-style: none;
-            margin-top: 20px;
-        }
-
-        .tag-list li {
-            display: flex;
-            align-items: center;
-            gap: 10px;
             margin-bottom: 10px;
-            font-size: 0.95rem;
+            display: inline-block;
         }
 
-        .tag-list i { color: var(--live-accent); font-size: 18px; }
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+            margin-top: 10px;
+        }
 
         .ai-status {
             position: fixed;
             bottom: 20px;
             right: 20px;
             background: var(--live-glass);
-            padding: 10px 20px;
+            padding: 12px 24px;
             border-radius: 50px;
             border: 1px solid var(--border-active);
             font-size: 0.8rem;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             z-index: 1000;
             backdrop-filter: blur(10px);
         }
@@ -263,6 +221,20 @@
             0% { transform: scale(1); opacity: 1; }
             100% { transform: scale(2.5); opacity: 0; }
         }
+
+        footer {
+            text-align: center;
+            padding: 80px 20px;
+            opacity: 0.5;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--live-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--live-glass-hover); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--live-accent); }
     </style>
 </head>
 <body>
@@ -271,99 +243,133 @@
 
     <header>
         <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png" alt="Live Consultoria" class="logo">
-        <div class="badge">V6.0 Elite Update</div>
+        <div class="badge">Relatório Estratégico V6.0</div>
     </header>
 
     <main>
-        <section style="text-align: center; margin-bottom: 80px;">
+        <section style="text-align: left; margin-bottom: 100px;">
             <h1 class="kinetic-title">Casa Goianita</h1>
-            <p style="max-width: 700px; margin: 0 auto; opacity: 0.8;">
-                Relatório Estratégico de Reunião: Implantação Ágil Olist & Ecossistema de Vendas Recorrentes.
-                <br><small>Reunião de 28 de Janeiro – 64 min de análise técnica.</small>
+            <p style="font-size: 1.4rem; font-weight: 300; opacity: 0.7; max-width: 800px;">
+                A Narrativa da Transformação Digital: Da Tradição de 74 Anos ao Ecossistema Olist & Huapps.
             </p>
         </section>
 
-        <div class="grid">
-            <!-- Card 1: Shop Temas -->
-            <div class="card">
-                <i data-lucide="zap" style="color: var(--live-accent); margin-bottom: 20px;"></i>
-                <h3>Shop Temas <span class="badge">Migração</span></h3>
-                <p>Migração assistida VTEX para Olist com foco em Time-to-Market.</p>
-                <span class="price-tag">R$ 11.480,00</span>
-                <span class="price-sub">Setup + 10h Customização UX/UI</span>
-                <ul class="tag-list">
-                    <li><i data-lucide="check-circle-2"></i> Redirect 301 (SEO)</li>
-                    <li><i data-lucide="check-circle-2"></i> Customização Front-end</li>
-                    <li><i data-lucide="check-circle-2"></i> Go-live: Março 2026</li>
-                </ul>
+        <!-- Bloco 1: O Contexto de Marília -->
+        <section class="narrative-block">
+            <div class="narrative-title">
+                <i data-lucide="map-pin"></i>
+                <span>O Hub de Expertise: Marília & Olist</span>
             </div>
-
-            <!-- Card 2: Huapps -->
-            <div class="card">
-                <i data-lucide="gift" style="color: var(--live-accent); margin-bottom: 20px;"></i>
-                <h3>App Huapps <span class="badge">Exclusividade</span></h3>
-                <p>Solução sob medida de Lista de Presentes nativa para o ecossistema Olist.</p>
-                <span class="price-tag">R$ 15.000,00</span>
-                <span class="price-sub">+ R$ 79,90 mensal (SaaS)</span>
-                <ul class="tag-list">
-                    <li><i data-lucide="check-circle-2"></i> Conversão de saldo em crédito</li>
-                    <li><i data-lucide="check-circle-2"></i> Link exclusivo por anfitrião</li>
-                    <li><i data-lucide="check-circle-2"></i> Sincronização direta de catálogo</li>
-                </ul>
+            <div class="narrative-content">
+                <p>
+                    A conversa iniciou-se com uma conexão inesperada: a origem da <strong>Tray</strong> e o desenvolvimento industrial de Marília-SP. Jader Andrade, com 21 anos de experiência na cidade, posicionou-se não apenas como um vendedor, mas como um veterano que viu o nascimento do e-commerce brasileiro no "segundo andar da casa da mãe do Williams".
+                </p>
+                <p>
+                    Essa expertise é o alicerce para a migração da <strong>Casa Goianita</strong> (atualmente na VTEX) para a <strong>Olist</strong>. O foco é o <em>Time-to-Market</em>: um <em>Go-live</em> agressivo para o início de março, utilizando a metodologia da <strong>Shop Temas</strong> para garantir agilidade sem abrir mão da qualidade.
+                </p>
+                <div class="quote">
+                    "Não é um processo de simples instalação... é um processo assistido para garantir que a loja migre sem nenhum impacto negativo para a marca."
+                </div>
             </div>
-
-            <!-- Card 3: Estratégia -->
-            <div class="card">
-                <i data-lucide="trending-up" style="color: var(--live-accent); margin-bottom: 20px;"></i>
-                <h3>Negociação <span class="badge">Status</span></h3>
-                <p>Pontos de atenção para a próxima reunião de Conselho (Terça-feira).</p>
-                <ul class="tag-list" style="margin-top: 40px;">
-                    <li><i data-lucide="alert-circle"></i> Solicitação: 6x sem juros</li>
-                    <li><i data-lucide="shield-check"></i> Cláusula No-Compete (App)</li>
-                    <li><i data-lucide="user-plus"></i> Alinhamento vs Consultoria Eduardo</li>
-                </ul>
-                <a href="mailto:cleberdonato@ecossistemalive.com.br" class="btn">
-                    Solicitar Revisão Financeira <i data-lucide="arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Seção de Notas da Secretária Especialista -->
-        <section class="card" style="margin-top: 60px; border-left: 4px solid var(--live-accent);">
-            <h3 style="color: white;"><i data-lucide="clipboard-list"></i> Notas Executivas (Detalhes Invisíveis)</h3>
-            <p style="margin-top: 20px; font-size: 0.95rem;">
-                A reunião evidenciou a fragilidade financeira pós-RJ (Recuperação Judicial), exigindo um <strong>"fôlego estratégico"</strong>. 
-                O Luiz foi enfático: o investimento deve gerar diferenciação imediata. A exclusividade da lista de presentes é o <em>turning point</em> 
-                para defender o Capex de R$ 15k perante os sócios. 
-                <br><br>
-                <strong>Checklist para Cléber:</strong> Validar com Jader se o layout "Zara" prometido no front-end pela <strong>Huapps</strong> será compatível com os 73 anos de tradição da marca, sem parecer genérico.
-            </p>
         </section>
+
+        <!-- Bloco 2: O Desafio Estratégico -->
+        <section class="narrative-block">
+            <div class="narrative-title">
+                <i data-lucide="brain-circuit"></i>
+                <span>A Arquitetura da Solução: O Dilema da Lista</span>
+            </div>
+            <div class="narrative-content">
+                <p>
+                    O ponto de maior tensão e valor da reunião foi a <strong>Lista de Presentes</strong>. Luiz e Cléber foram diretos: a Olist é excelente para o operacional, mas "manca" no quesito lista. É aqui que entra a <strong>Huapps</strong> (do sócio Leonan).
+                </p>
+                <p>
+                    A proposta é criar algo inédito: um aplicativo sob medida via API que transforma a lista de presentes em um motor de vendas recorrentes. A ideia disruptiva de Luiz — permitir que o crédito da lista seja trocado em parceiros externos como agências de viagens — foi classificada por Jader como "a melhor ideia sobre lista de presente que já ouvi".
+                </p>
+                <div class="grid-summary">
+                    <div class="info-card">
+                        <span class="badge">Shop Temas</span>
+                        <strong>Setup Migração Olist</strong>
+                        <p>Foco em SEO (Redirect 301) e performance mobile.</p>
+                        <span class="price">R$ 11.480,00</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="badge">Huapps</span>
+                        <strong>App de Lista Customizado</strong>
+                        <p>Desenvolvimento exclusivo via API para a Goianita.</p>
+                        <span class="price">R$ 15.000,00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloco 3: O Fôlego Financeiro -->
+        <section class="narrative-block">
+            <div class="narrative-title">
+                <i data-lucide="trending-down"></i>
+                <span>A Realidade do Cliente: Pós-RJ e Reestruturação</span>
+            </div>
+            <div class="narrative-content">
+                <p>
+                    O Luiz trouxe à mesa a realidade crua da Casa Goianita: uma empresa de 74 anos que saiu de uma Recuperação Judicial há apenas dois anos. O fôlego financeiro é escasso, e cada centavo é disputado em conselhos familiares "quentes".
+                </p>
+                <p>
+                    A <strong>Live Consultoria</strong> está agindo como o escudo estratégico do cliente, buscando amortizar o investimento. O pedido de parcelamento em <strong>6x sem juros</strong> foi a contraproposta para viabilizar o projeto. Jader, demonstrando flexibilidade comercial, prometeu levar o pleito à diretoria, condicionando-o ao fechamento do pacote completo (Setup + App).
+                </p>
+                <div class="quote">
+                    "O nosso objetivo é resolver a vida do cliente... se o layout for manco, o branding fantástico que estamos fazendo não condiz com a experiência na loja."
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloco 4: Próximos Passos -->
+        <section class="narrative-block">
+            <div class="narrative-title">
+                <i data-lucide="check-square"></i>
+                <span>Encaminhamentos & Pendências</span>
+            </div>
+            <div class="narrative-content">
+                <p>
+                    Para a reunião de conselho na próxima terça-feira, as seguintes peças devem estar no tabuleiro:
+                </p>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px;">
+                        <i data-lucide="shield-check" style="color: var(--live-accent); flex-shrink: 0;"></i>
+                        <span><strong>No-Compete:</strong> Jader validará a cláusula de exclusividade temporal para que a Goianita "beba água limpa" na Olist antes dos concorrentes.</span>
+                    </li>
+                    <li style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px;">
+                        <i data-lucide="user-cog" style="color: var(--live-accent); flex-shrink: 0;"></i>
+                        <span><strong>Dilema Eduardo:</strong> Definir o que fica com o consultor de ERP e o que será customização de front-end de alto nível (estilo "Zara").</span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 10px;">
+                        <i data-lucide="credit-card" style="color: var(--live-accent); flex-shrink: 0;"></i>
+                        <span><strong>Parcelamento:</strong> Aprovação formal do fluxo de caixa em 6 parcelas.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
     </main>
 
     <div class="ai-status">
         <div class="pulse"></div>
-        <span>AI Engine: Modo Executivo Ativo</span>
+        <span>AI Engine: Narrativa Ativa</span>
     </div>
 
-    <footer class="footer-elite">
-        ₢ Powered by <a href="mailto:cleberdonato@ecossistemalive.com.br">Cléber Donato</a>
-        <br><small>Live Consultoria – Inovação, Elegância e Performance Absoluta.</small>
+    <footer>
+        Cléber Donato – Consultoria de Inovação & Estratégia
+        <br>Live Consultoria © 2026. Todos os direitos reservados.
     </footer>
 
     <script>
-        // Inicializar ícones
         lucide.createIcons();
 
-        // Flashlight effect logic
         const flashlight = document.getElementById('flashlight');
         document.addEventListener('mousemove', e => {
             flashlight.style.setProperty('--x', e.clientX + 'px');
             flashlight.style.setProperty('--y', e.clientY + 'px');
         });
 
-        // AI-Driven UI Simulation: Se o usuário ficar mais de 10s parado, 
-        // entende-se leitura profunda e muda para modo analítico (Serif)
         let readingTimer;
         const body = document.body;
 
@@ -371,11 +377,9 @@
             clearTimeout(readingTimer);
             if(body.classList.contains('analytic-mode')) {
                 body.classList.remove('analytic-mode');
-                document.querySelector('.ai-status span').innerText = "AI Engine: Modo Executivo Ativo";
             }
             readingTimer = setTimeout(() => {
                 body.classList.add('analytic-mode');
-                document.querySelector('.ai-status span').innerText = "AI Engine: Modo Analítico Ativado (Merriweather)";
             }, 15000); 
         }
 
