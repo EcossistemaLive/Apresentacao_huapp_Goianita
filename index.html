@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação Estratégica - Casa Goianita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            /* --- Atmosfera (Backgrounds) --- */
+            --live-deep: #06192a;
+            
+            /* --- Superfícies (Refractive Glass) --- */
+            --live-glass: rgba(10, 36, 61, 0.70);
+            --live-glass-hover: rgba(15, 45, 75, 0.85);
+            --glass-blur: blur(16px) saturate(180%);
+
+            /* --- Luz & Ação --- */
+            --live-accent: #00e800;
+            --live-accent-dim: rgba(0, 232, 0, 0.15);
+            --kinetic-gradient: linear-gradient(90deg, #ffffff 0%, #cccccc 50%, #00e800 100%);
+            
+            /* --- Física de Animação (Micro-Springs) --- */
+            --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-fluid: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+            /* --- Bordas Inteligentes --- */
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(0, 232, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--live-deep);
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- AI Mode Switcher (Simulado) --- */
+        body.analytic-mode {
+            font-family: 'Merriweather', serif;
+        }
+
+        /* --- Flashlight Effect --- */
+        #flashlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle 400px at var(--x) var(--y), rgba(0, 232, 0, 0.05), transparent 80%);
+            z-index: 99;
+            display: none;
+        }
+
+        @media (hover: hover) {
+            #flashlight { display: block; }
+        }
+
+        header {
+            padding: 40px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            backdrop-filter: var(--glass-blur);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            height: 50px;
+            transition: transform 0.3s var(--spring-bounce);
+        }
+
+        .logo:hover { transform: scale(1.05); }
+
+        .kinetic-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            background: var(--kinetic-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            animation: trackingProgress 10s infinite alternate var(--ease-fluid);
+        }
+
+        @keyframes trackingProgress {
+            from { letter-spacing: -2px; }
+            to { letter-spacing: 2px; }
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        /* --- Card Halo --- */
+        .card {
+            background: var(--live-glass);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.5s var(--spring-bounce);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--border-active);
+            background: var(--live-glass-hover);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card h3 {
+            color: var(--live-accent);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge {
+            background: var(--live-accent-dim);
+            color: var(--live-accent);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .price-tag {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 20px 0;
+            display: block;
+        }
+
+        .price-sub {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            display: block;
+            margin-top: -10px;
+        }
+
+        /* --- Ghost Neon Button --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 1px solid var(--live-accent);
+            color: var(--live-accent);
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s var(--spring-bounce);
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        .btn:active { transform: scale(0.92); }
+        .btn:hover {
+            background: var(--live-accent);
+            color: var(--live-deep);
+            box-shadow: 0 0 20px var(--live-accent-dim);
+        }
+
+        /* --- Mobile Optimization --- */
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .kinetic-title { font-size: 2.5rem; }
+            header { padding: 20px; }
+            main { padding: 30px 15px; }
+        }
+
+        .footer-elite {
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 100px;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        .footer-elite a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-elite a:hover { color: var(--live-accent); }
+
+        .tag-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .tag-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .tag-list i { color: var(--live-accent); font-size: 18px; }
+
+        .ai-status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--live-glass);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--border-active);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--live-accent);
+            border-radius: 50%;
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="flashlight"></div>
+
+    <header>
+        <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png" alt="Live Consultoria" class="logo">
+        <div class="badge">V6.0 Elite Update</div>
+    </header>
+
+    <main>
+        <section style="text-align: center; margin-bottom: 80px;">
+            <h1 class="kinetic-title">Casa Goianita</h1>
+            <p style="max-width: 700px; margin: 0 auto; opacity: 0.8;">
+                Relatório Estratégico de Reunião: Implantação Ágil Olist & Ecossistema de Vendas Recorrentes.
+                <br><small>Reunião de 28 de Janeiro – 64 min de análise técnica.</small>
+            </p>
+        </section>
+
+        <div class="grid">
+            <!-- Card 1: Shop Temas -->
+            <div class="card">
+                <i data-lucide="zap" style="color: var(--live-accent); margin-bottom: 20px;"></i>
+                <h3>Shop Temas <span class="badge">Migração</span></h3>
+                <p>Migração assistida VTEX para Olist com foco em Time-to-Market.</p>
+                <span class="price-tag">R$ 11.480,00</span>
+                <span class="price-sub">Setup + 10h Customização UX/UI</span>
+                <ul class="tag-list">
+                    <li><i data-lucide="check-circle-2"></i> Redirect 301 (SEO)</li>
+                    <li><i data-lucide="check-circle-2"></i> Customização Front-end</li>
+                    <li><i data-lucide="check-circle-2"></i> Go-live: Março 2026</li>
+                </ul>
+            </div>
+
+            <!-- Card 2: Rueps -->
+            <div class="card">
+                <i data-lucide="gift" style="color: var(--live-accent); margin-bottom: 20px;"></i>
+                <h3>App Rueps <span class="badge">Exclusividade</span></h3>
+                <p>Solução sob medida de Lista de Presentes nativa para o ecossistema Olist.</p>
+                <span class="price-tag">R$ 15.000,00</span>
+                <span class="price-sub">+ R$ 79,90 mensal (SaaS)</span>
+                <ul class="tag-list">
+                    <li><i data-lucide="check-circle-2"></i> Conversão de saldo em crédito</li>
+                    <li><i data-lucide="check-circle-2"></i> Link exclusivo por anfitrião</li>
+                    <li><i data-lucide="check-circle-2"></i> Sincronização direta de catálogo</li>
+                </ul>
+            </div>
+
+            <!-- Card 3: Estratégia -->
+            <div class="card">
+                <i data-lucide="trending-up" style="color: var(--live-accent); margin-bottom: 20px;"></i>
+                <h3>Negociação <span class="badge">Status</span></h3>
+                <p>Pontos de atenção para a próxima reunião de Conselho (Terça-feira).</p>
+                <ul class="tag-list" style="margin-top: 40px;">
+                    <li><i data-lucide="alert-circle"></i> Solicitação: 6x sem juros</li>
+                    <li><i data-lucide="shield-check"></i> Cláusula No-Compete (App)</li>
+                    <li><i data-lucide="user-plus"></i> Alinhamento vs Consultoria Eduardo</li>
+                </ul>
+                <a href="mailto:cleberdonato@ecossistemalive.com.br" class="btn">
+                    Solicitar Revisão Financeira <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Seção de Notas da Secretária Especialista -->
+        <section class="card" style="margin-top: 60px; border-left: 4px solid var(--live-accent);">
+            <h3 style="color: white;"><i data-lucide="clipboard-list"></i> Notas Executivas (Detalhes Invisíveis)</h3>
+            <p style="margin-top: 20px; font-size: 0.95rem;">
+                A reunião evidenciou a fragilidade financeira pós-RJ (Recuperação Judicial), exigindo um <strong>"fôlego estratégico"</strong>. 
+                O Luiz foi enfático: o investimento deve gerar diferenciação imediata. A exclusividade da lista de presentes é o <em>turning point</em> 
+                para defender o Capex de R$ 15k perante os sócios. 
+                <br><br>
+                <strong>Checklist para Cléber:</strong> Validar com Jader se o layout "Zara" prometido no front-end será compatível com os 73 anos de tradição da marca, sem parecer genérico.
+            </p>
+        </section>
+    </main>
+
+    <div class="ai-status">
+        <div class="pulse"></div>
+        <span>AI Engine: Modo Executivo Ativo</span>
+    </div>
+
+    <footer class="footer-elite">
+        ₢ Powered by <a href="mailto:cleberdonato@ecossistemalive.com.br">Cléber Donato</a>
+        <br><small>Live Consultoria – Inovação, Elegância e Performance Absoluta.</small>
+    </footer>
+
+    <script>
+        // Inicializar ícones
+        lucide.createIcons();
+
+        // Flashlight effect logic
+        const flashlight = document.getElementById('flashlight');
+        document.addEventListener('mousemove', e => {
+            flashlight.style.setProperty('--x', e.clientX + 'px');
+            flashlight.style.setProperty('--y', e.clientY + 'px');
+        });
+
+        // AI-Driven UI Simulation: Se o usuário ficar mais de 10s parado, 
+        // entende-se leitura profunda e muda para modo analítico (Serif)
+        let readingTimer;
+        const body = document.body;
+
+        function resetTimer() {
+            clearTimeout(readingTimer);
+            if(body.classList.contains('analytic-mode')) {
+                body.classList.remove('analytic-mode');
+                document.querySelector('.ai-status span').innerText = "AI Engine: Modo Executivo Ativo";
+            }
+            readingTimer = setTimeout(() => {
+                body.classList.add('analytic-mode');
+                document.querySelector('.ai-status span').innerText = "AI Engine: Modo Analítico Ativado (Merriweather)";
+            }, 15000); 
+        }
+
+        document.addEventListener('scroll', resetTimer);
+        document.addEventListener('mousemove', resetTimer);
+        resetTimer();
+    </script>
+</body>
+</html>
